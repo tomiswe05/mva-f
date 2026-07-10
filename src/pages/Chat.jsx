@@ -194,6 +194,9 @@ function Chat() {
   return (
     <div className="chat-page">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      {sidebarOpen && (
+        <div className="sidebar-backdrop open" onClick={() => setSidebarOpen(false)} />
+      )}
       <ChatInterface menuOpen={sidebarOpen} onMenuClick={() => setSidebarOpen(true)} />
     </div>
   )

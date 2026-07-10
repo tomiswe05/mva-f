@@ -193,15 +193,18 @@
   gap: 12px;
 }
 
-/* When the sidebar is collapsed, center the main column instead of
-   letting it stretch edge-to-edge on wide screens. */
-.sidebar:not(.open) + .chat-interface .chat-header,
-.sidebar:not(.open) + .chat-interface .chat-messages,
-.sidebar:not(.open) + .chat-interface .chat-input-area {
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
+/* When the sidebar is collapsed on desktop, center the main column
+   instead of letting it stretch edge-to-edge. Desktop only — on
+   mobile/tablet the sidebar starts closed too, and this isn't wanted there. */
+@media (min-width: 1025px) {
+  .sidebar:not(.open) + .chat-interface .chat-header,
+  .sidebar:not(.open) + .chat-interface .chat-messages,
+  .sidebar:not(.open) + .chat-interface .chat-input-area {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
 }
 
 /* ---------- Menu toggle ---------- */
@@ -392,7 +395,46 @@
   color: #8a8f86;
 }
 
-/* ---------- Responsive: mobile ---------- */
+/* ---------- Responsive: tablet & mobile ---------- */
+
+/* Below this width there isn't room for the sidebar and chat content
+   side by side, so the sidebar becomes a fixed overlay drawer instead
+   of pushing/squeezing .chat-interface (which caused message text and
+   the input row to overflow and get clipped). */
+@media (max-width: 1024px) {
+  .sidebar,
+  .sidebar:not(.open) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 50;
+    flex-basis: auto;
+    width: 264px;
+    padding: 20px 16px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 10, 0.45);
+    z-index: 40;
+  }
+}
+
+.sidebar-backdrop {
+  display: none;
+}
 
 @media (max-width: 640px) {
   .chat-header {
@@ -409,5 +451,10 @@
 
   .message {
     max-width: 100%;
+  }
+
+  .sidebar {
+    width: 84%;
+    max-width: 300px;
   }
 }
